@@ -1,3 +1,5 @@
+// Ana Carolina Uehara and Arthur Pinheiro 
+
 #include "question1.h"
 
 void message_terminal(char *message) {

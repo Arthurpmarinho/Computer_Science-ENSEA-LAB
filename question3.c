@@ -1,3 +1,5 @@
+// Ana Carolina Uehara and Arthur Pinheiro 
+
 #include "question3.h"
 
 void exit_shell(void) {

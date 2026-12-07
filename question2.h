@@ -1,3 +1,5 @@
+// Ana Carolina Uehara and Arthur Pinheiro 
+
 #ifndef QUESTION2_H
 #define QUESTION2_H
 

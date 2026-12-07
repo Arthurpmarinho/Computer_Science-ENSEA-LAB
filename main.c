@@ -1,3 +1,5 @@
+// Ana Carolina Uehara and Arthur Pinheiro 
+
 #include "question1.h"
 #include "question2.h"
 #include "question3.h"

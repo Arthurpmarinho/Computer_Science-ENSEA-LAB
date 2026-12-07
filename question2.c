@@ -1,3 +1,5 @@
+// Ana Carolina Uehara and Arthur Pinheiro 
+
 #include <stdlib.h>   // EXIT
 #include <stdio.h>    // perror
 #include <unistd.h>   // STDOUT_FILENO
