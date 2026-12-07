@@ -19,3 +19,32 @@ int read_command(char *command) {
     command[length] = '\0';
     return 1;
 }
+
+void execute_command(char *command) {
+    pid_t pid;
+
+    pid = fork(); // new fork 
+
+    if (pid == -1) { // -1 error
+        perror("fork");
+        exit(EXIT_FAILURE);
+    }
+
+    if (pid == 0) { // 0 no error
+        execlp(command, command, (char *)NULL); // ”ls”, ”ls”
+        perror(command);
+        exit(EXIT_FAILURE);
+    }
+    wait(NULL);
+}
+
+void run_shell(void) {
+    char command[MAX_COMMAND_SIZE];
+    message_terminal(PROMPT);
+    while (read_command(command)){
+        if (command[0] != '\0') {
+            execute_command(command);
+        }
+        message_terminal(PROMPT);
+    }
+}
