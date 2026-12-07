@@ -12,7 +12,7 @@
 #define MAX_COMMAND_SIZE 128
 
 int read_command(char *command);
-void execute_command(char *command);
+int execute_command(char *command);
 void run_shell(void);
 
 #endif

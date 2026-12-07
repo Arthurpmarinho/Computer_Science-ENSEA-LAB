@@ -4,8 +4,11 @@
 #include <stdio.h>    // perror
 #include <unistd.h>   // STDOUT_FILENO
 #include <string.h>
+#include <sys/wait.h>   // WIFEXITED, WEXITSTATUS, WIFSIGNALED, WTERMSIG
+
 #include "question2.h"
-#include "question3.h"
+#include "question3.h"  // exit_shell
+#include "question4.h" // message_terminal_status
 
 int read_command(char *command) {
     ssize_t length = read(STDIN_FILENO, command, MAX_COMMAND_SIZE-1);
@@ -23,8 +26,11 @@ int read_command(char *command) {
     return 1;
 }
 
-void execute_command(char *command) {
+int execute_command(char *command) {
     pid_t pid;
+
+    int status;
+    int options = 0; // No options for now
 
     pid = fork(); // new fork 
 
@@ -38,20 +44,27 @@ void execute_command(char *command) {
         perror(command);
         exit(EXIT_FAILURE);
     }
-    wait(NULL);
+    waitpid(pid, &status, options);
+    return status;
 }
 
 void run_shell(void) {
     char command[MAX_COMMAND_SIZE];
+    int status;
+
     message_terminal(PROMPT);
+    
     while (read_command(command)){
         if (strncmp(command, "exit", MAX_COMMAND_SIZE) == 0) {
             exit_shell();
         }
         if (command[0] != '\0') {
-            execute_command(command);
+            status =execute_command(command);
+            message_terminal_status(status);
+        } else {
+            message_terminal(PROMPT);
         }
-        message_terminal(PROMPT);
+        
     }
 
     // If read_command returns 0, it means Ctrl+D was received
