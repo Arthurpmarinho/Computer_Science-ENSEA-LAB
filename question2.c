@@ -11,6 +11,7 @@
 #include "question4.h" // message_terminal_status
 #include "question5.h" // get_start_time, get_end_time
 #include "question6.h" // split_command
+#include "question7.h" // redirect
 
 int read_command(char *command) {
     ssize_t length = read(STDIN_FILENO, command, MAX_COMMAND_SIZE-1);
@@ -44,6 +45,10 @@ int execute_command(char *command) {
     if (pid == 0) { // 0 no error
         char *argv[MAX_ARGS];
         split_command(command, argv); 
+        redirect(argv);
+        if (argv[0] == NULL) {
+            exit(EXIT_SUCCESS);
+        }
         execvp(argv[0], argv);
         perror(argv[0]);
         exit(EXIT_FAILURE);
