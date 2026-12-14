@@ -6,7 +6,7 @@
 
 
 #define NUMBER_BUFFER_SIZE 12
-void number_to_text(int value, char *text);
-void message_terminal_status(int status, long int elapsed_time);
+
+void message_terminal_status(int status);
 
 #endif
