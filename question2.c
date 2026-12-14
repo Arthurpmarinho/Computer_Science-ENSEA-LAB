@@ -13,6 +13,7 @@
 #include "question6.h" // split_command
 #include "question7.h" // redirect
 #include "question8.h" // find_pipe, execute_pipe
+#include "question9.h" // is_background_command
 
 int read_command(char *command) {
     ssize_t length = read(STDIN_FILENO, command, MAX_COMMAND_SIZE-1);
@@ -33,24 +34,33 @@ int read_command(char *command) {
 int execute_command(char *command) {
     pid_t pid;
 
+    char *argv[MAX_ARGS];
+
     int status;
     int options = 0; // No options for now
+
+    char typed[MAX_COMMAND_SIZE];
+    strncpy(typed, command, MAX_COMMAND_SIZE);
 
     char *right = find_pipe(command);
     if (right != NULL) {                       // there is a '|' in the command
         return execute_pipe(command, right);
     }
 
+    split_command(command, argv);
+
+    int background = is_background_command(argv);
+
     pid = fork(); // new fork 
 
+    
+    
     if (pid == -1) { // -1 error
         perror("fork");
         exit(EXIT_FAILURE);
     }
 
     if (pid == 0) { // 0 no error
-        char *argv[MAX_ARGS];
-        split_command(command, argv); 
         redirect(argv);
         if (argv[0] == NULL) {
             exit(EXIT_SUCCESS);
@@ -59,30 +69,40 @@ int execute_command(char *command) {
         perror(argv[0]);
         exit(EXIT_FAILURE);
     }
-    waitpid(pid, &status, options);
-    return status;
+
+    if (background) {
+        add_job(pid, typed);
+        return 0;
+
+    }
+    else {
+        waitpid(pid, &status, options);
+        return status;
+    }
 }
 
 void run_shell(void) {
     char command[MAX_COMMAND_SIZE];
-    int status;
 
     message_terminal(PROMPT);
-    
-    while (read_command(command)){
+
+    while (read_command(command)) {
         if (strncmp(command, "exit", MAX_COMMAND_SIZE) == 0) {
             exit_shell();
         }
-        if (command[0] != '\0') {
+
+        int ran = command[0] != '\0';
+        int status = 0;
+        long elapsed_time = 0;
+
+        if (ran) {
             long start_time = get_start_time();
-            status =execute_command(command);
-            long end_time = get_end_time();
-            long elapsed_time = end_time - start_time;
-            message_terminal_status(status, elapsed_time);
-        } else {
-            message_terminal(PROMPT);
+            status = execute_command(command);
+            elapsed_time = get_end_time() - start_time;
         }
-        
+
+        int ended = check_jobs(&status, &elapsed_time);
+        message_terminal_job_prompt(ran, ended, status, elapsed_time);
     }
 
     // If read_command returns 0, it means Ctrl+D was received
