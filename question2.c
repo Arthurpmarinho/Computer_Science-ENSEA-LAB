@@ -9,6 +9,7 @@
 #include "question2.h"
 #include "question3.h"  // exit_shell
 #include "question4.h" // message_terminal_status
+#include "question5.h" // get_start_time, get_end_time
 
 int read_command(char *command) {
     ssize_t length = read(STDIN_FILENO, command, MAX_COMMAND_SIZE-1);
@@ -59,8 +60,11 @@ void run_shell(void) {
             exit_shell();
         }
         if (command[0] != '\0') {
+            int start_time = get_start_time();
             status =execute_command(command);
-            message_terminal_status(status);
+            int end_time = get_end_time();
+            int elapsed_time = end_time - start_time;
+            message_terminal_status(status, elapsed_time);
         } else {
             message_terminal(PROMPT);
         }
