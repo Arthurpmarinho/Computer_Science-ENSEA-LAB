@@ -12,6 +12,7 @@
 #include "question5.h" // get_start_time, get_end_time
 #include "question6.h" // split_command
 #include "question7.h" // redirect
+#include "question8.h" // find_pipe, execute_pipe
 
 int read_command(char *command) {
     ssize_t length = read(STDIN_FILENO, command, MAX_COMMAND_SIZE-1);
@@ -34,6 +35,11 @@ int execute_command(char *command) {
 
     int status;
     int options = 0; // No options for now
+
+    char *right = find_pipe(command);
+    if (right != NULL) {                       // there is a '|' in the command
+        return execute_pipe(command, right);
+    }
 
     pid = fork(); // new fork 
 
