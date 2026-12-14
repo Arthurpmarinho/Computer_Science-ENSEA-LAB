@@ -2,15 +2,15 @@
 
 #include "question4.h"
 #include "question1.h"
+#include "question5.h"
 
-static void number_to_text(int value, char *text) {
+void number_to_text(int value, char *text) {
     int size = 1;
 
-    if (value >= 100) {
-        size = 3;
-    } else if (value >= 10) {
-        size = 2;
+    for (int temp = value; temp >= 10; temp /= 10) {
+        size++;
     }
+
     text[size] = '\0';
 
     for (int i = size - 1; i >= 0; i--) {
@@ -19,8 +19,9 @@ static void number_to_text(int value, char *text) {
     }
 }
 
-void message_terminal_status(int status) {
+void message_terminal_status(int status, long elapsed_time) {
     char number[NUMBER_BUFFER_SIZE];
+    char time[NUMBER_BUFFER_SIZE];
 
  
     if (WIFEXITED(status)) {
@@ -31,8 +32,12 @@ void message_terminal_status(int status) {
         message_terminal("enseash [sign:");
     }
 
+    number_to_text(elapsed_time, time);
+
     message_terminal(number);
-    message_terminal("] % ");
+    message_terminal("|");
+    message_terminal(time);
+    message_terminal("ms] % ");
 }
 
 
