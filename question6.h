@@ -1,3 +1,5 @@
+// Ana Carolina and Arthur
+
 #ifndef QUESTION6_H
 #define QUESTION6_H
 

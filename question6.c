@@ -1,3 +1,5 @@
+// Ana Carolina and Arthur 
+
 #include "question6.h"
 
 void split_command(char *command, char **argv) {
