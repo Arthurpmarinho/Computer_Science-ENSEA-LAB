@@ -63,10 +63,10 @@ void run_shell(void) {
             exit_shell();
         }
         if (command[0] != '\0') {
-            int start_time = get_start_time();
+            long start_time = get_start_time();
             status =execute_command(command);
-            int end_time = get_end_time();
-            int elapsed_time = end_time - start_time;
+            long end_time = get_end_time();
+            long elapsed_time = end_time - start_time;
             message_terminal_status(status, elapsed_time);
         } else {
             message_terminal(PROMPT);
