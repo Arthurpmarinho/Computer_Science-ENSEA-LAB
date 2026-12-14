@@ -9,6 +9,7 @@
 #include "question3.h"  // exit_shell
 #include "question4.h" // message_terminal_status
 #include "question5.h" // get_start_time, get_end_time
+#include "question6.h" // split_command
 
 #define PROMPT "enseash % "
 #define MAX_COMMAND_SIZE 128

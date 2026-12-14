@@ -10,6 +10,7 @@
 #include "question3.h"  // exit_shell
 #include "question4.h" // message_terminal_status
 #include "question5.h" // get_start_time, get_end_time
+#include "question6.h" // split_command
 
 int read_command(char *command) {
     ssize_t length = read(STDIN_FILENO, command, MAX_COMMAND_SIZE-1);
@@ -41,8 +42,10 @@ int execute_command(char *command) {
     }
 
     if (pid == 0) { // 0 no error
-        execlp(command, command, (char *)NULL); // ”ls”, ”ls”
-        perror(command);
+        char *argv[MAX_ARGS];
+        split_command(command, argv); 
+        execvp(argv[0], argv);
+        perror(argv[0]);
         exit(EXIT_FAILURE);
     }
     waitpid(pid, &status, options);
